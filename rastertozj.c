@@ -150,6 +150,7 @@ static inline void flushLines(unsigned short lines)
 {
   SendCommand(escFlush);
   mputchar (lines);
+  fflush(stdout);
 }
 
 // print all unprinted (i.e. flush the buffer)
