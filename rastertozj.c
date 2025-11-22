@@ -157,13 +157,13 @@ static inline void flushBuffer() {
   flushLines(0);
 }
 
-// flush, then feed 24 lines
+// flush, then feed 255 lines
 static inline void flushManyLines(int iLines)
 {
   DEBUGPRINT("Skip %d empty lines: ", iLines);
-  while ( iLines )
+  while ( iLines > 0 )
   {
-    int iStride = min (iLines, 24);
+    int iStride = min (iLines, 255);
     flushLines ( iStride );
     iLines -= iStride;
   }
